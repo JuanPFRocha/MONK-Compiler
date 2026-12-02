@@ -1,6 +1,7 @@
 package ec.comp;
 
 import ec.comp.analisador.AnalisadorLexico;
+import ec.comp.analisador.AnalisadorSemantico;
 import ec.comp.analisador.AnalisadorSintatico;
 import ec.comp.model.TipoToken;
 import ec.comp.model.Token;
@@ -49,6 +50,12 @@ public class App {
             System.err.println("\n" + e.getMessage());
         }
         System.out.println("\nCódigo validado com sucesso pelo analisador Sintático!");
+
+        AnalisadorSemantico semantico = new AnalisadorSemantico(tokens);
+        boolean ok = semantico.analisa();
+        for (String e : semantico.getErros()) System.err.println(e);
+        for (String a : semantico.getAvisos()) System.out.println(a);
+        if (ok) System.out.println("\nCódigo validado com sucesso pelo analisador Semântico!");
 
     }
 }

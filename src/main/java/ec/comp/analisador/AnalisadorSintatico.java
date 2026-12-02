@@ -110,7 +110,7 @@ public class AnalisadorSintatico {
 
     private void imprimirErro() {
         throw new RuntimeException(String.format(
-                "Erro Sintático [Linha " + tokenAtual().getLinha() + ", Coluna" + tokenAtual().getColuna() +
+                "Erro Sintático [Linha " + tokenAtual().getLinha() + ", Coluna " + tokenAtual().getColuna() +
                         "]"
         ));
     }
