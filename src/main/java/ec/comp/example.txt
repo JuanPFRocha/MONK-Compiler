@@ -14,7 +14,7 @@ $ 2. DECLARAÇÃO DE VARIÁVEL GLOBAL
 int g_totalOperacoes = 0;
 
 <$--------------------------------------------------------------------------------------------
- 3. FUNÇÃO COM RETORNO 
+ 3. FUNÇÃO COM RETORNO
  4. PASSAGEM DE PARÂMETROS POR VALOR (o inteiro 'qtd' e o vetor lido por valor de elementos)
 -------------------------------------------------------------------------------------------- $>
 ritual calcularMedia(const real notas[], int qtd) {
@@ -28,16 +28,16 @@ ritual calcularMedia(const real notas[], int qtd) {
 }
 
 <$------------------------------------------------------------------------------
- 6. FUNÇÃO SEM RETORNO (void) 
+ 6. FUNÇÃO SEM RETORNO (void)
  7. PASSAGEM DE PARÂMETRO POR REFERÊNCIA (usando o ponteiro Aluno *alunoPtr)
 ------------------------------------------------------------------------------ $>
 ritual atualizarMedia(Aluno *alunoPtr){
-    alunoPtr.media = calcularMedia(aluno.notas, QTD_NOTAS);
+    alunoPtr.media = calcularMedia(alunoPtr.notas, QTD_NOTAS);
     g_totalOperacoes++;
 }
 
 <$------------------------------------------------------------------------------
- 6. FUNÇÃO SEM RETORNO (void) 
+ 6. FUNÇÃO SEM RETORNO (void)
  7. PASSAGEM DE PARÂMETRO POR VALOR (uma cópia inteira da struct 'aluno' é enviada)
 ------------------------------------------------------------------------------ $>
 ritual exibirAluno(Aluno aluno) {
@@ -45,7 +45,7 @@ ritual exibirAluno(Aluno aluno) {
     speak("\nID" + aluno.id + " | Nome: " + aluno.nome);
     speak("Notas: ");
     for(i = 0; i < QTD_NOTAS; i++) {
-        speak(alunos.notas[i]{:.2});
+        speak(aluno.notas[i]{:.2});
     }
     speak("\nMedia: " + aluno.media{:.2} + "\n");
     g_totalOperacoes++;
@@ -54,7 +54,7 @@ ritual exibirAluno(Aluno aluno) {
 $------------------------------------------------------------------------------
 ritual main() {
     int i;
-    
+
     Aluno turma[MAX_ALUNOS] = {
         {101, "Ana Silva", {8.5, 7.0, 9.0}, 0.0},
         {102, "Bruno Costa", {6.0, 5.5, 7.0}, 0.0},
@@ -70,7 +70,7 @@ ritual main() {
 
     $ Exibe os dados enviando uma cópia do elemento (turma[i]) -> Passagem por Valor
     for(i = 0; i < MAX_ALUNOS; i++){
-        exibirMedia(&turma[i]);
+        exibirAluno(turma[i]);
     }
 
     $ Exibição do valor final da variável global
